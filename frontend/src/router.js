@@ -4,6 +4,10 @@ import {SignUp} from "./components/auth/sign-up";
 import {Logout} from "./components/auth/logout";
 import {FreelancersList} from "./components/frelancers/freelancers-list";
 import {FileUtils} from "./utils/file-utils";
+import {FreelancersView} from "./components/frelancers/freelancers-view";
+import {FreelancersCreate} from "./components/frelancers/freelancers-create";
+import {FreelancersEdit} from "./components/frelancers/freelancers-edit";
+import {FreelancersDelete} from "./components/frelancers/freelancers-delete";
 
 export class Router {
     constructor() {
@@ -67,7 +71,7 @@ export class Router {
                 }
             },
             {
-                route: '/freelances',
+                route: '/freelancers',
                 title: 'Фрилансеры',
                 filePathTemplate: '/templates/pages/freelancers/list.html',
                 useLayout: '/templates/layout.html',
@@ -76,6 +80,45 @@ export class Router {
                 },
                 styles: ['dataTables.bootstrap4.min.css'],
                 scripts: ['jquery.dataTables.min.js', 'dataTables.bootstrap4.min.js']
+            },
+            {
+                route: '/freelancers/view',
+                title: 'Фрилансер',
+                filePathTemplate: '/templates/pages/freelancers/view.html',
+                useLayout: '/templates/layout.html',
+                load: () => {
+                    new FreelancersView(this.openNewRoute.bind(this));
+                }
+            },
+            {
+                route: '/freelancers/create',
+                title: 'Создание фрилансера',
+                filePathTemplate: '/templates/pages/freelancers/create.html',
+                useLayout: '/templates/layout.html',
+                load: () => {
+                    new FreelancersCreate(this.openNewRoute.bind(this));
+                },
+                scripts: [
+                    'bs-custom-file-input.min.js'
+                ]
+            },
+            {
+                route: '/freelancers/edit',
+                title: 'Редактирование фрилансера',
+                filePathTemplate: '/templates/pages/freelancers/edit.html',
+                useLayout: '/templates/layout.html',
+                load: () => {
+                    new FreelancersEdit(this.openNewRoute.bind(this));
+                },
+                scripts: [
+                    'bs-custom-file-input.min.js'
+                ]
+            },
+            {
+                route: '/freelancers/delete',
+                load: () => {
+                    new FreelancersDelete(this.openNewRoute.bind(this));
+                }
             }
         ]
     }
